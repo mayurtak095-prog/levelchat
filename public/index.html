@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LevelChat – Anonymous Signup</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="signup-container">
+        <h1>🌍 LevelChat</h1>
+        <p>Chat with the world – no face, no name, just your level.</p>
+        
+        <form id="signupForm">
+            <div class="level-options">
+                <label class="level-card">
+                    <input type="radio" name="level" value="Young Adult" checked>
+                    <span class="level-icon">🧑</span>
+                    <strong>Young Adult</strong>
+                    <small>~18–30</small>
+                </label>
+                <label class="level-card">
+                    <input type="radio" name="level" value="Mature">
+                    <span class="level-icon">👨</span>
+                    <strong>Mature</strong>
+                    <small>~31–50</small>
+                </label>
+                <label class="level-card">
+                    <input type="radio" name="level" value="Older">
+                    <span class="level-icon">👴</span>
+                    <strong>Older</strong>
+                    <small>51+</small>
+                </label>
+            </div>
+            
+            <button type="submit">Enter Anonymous Chat →</button>
+        </form>
+        <p class="warning">⚡ No email, no real name. Your username is random.</p>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const selectedLevel = document.querySelector('input[name="level"]:checked').value;
+            // Generate a random anonymous username
+            const adjectives = ['Quiet', 'Swift', 'Brave', 'Clever', 'Gentle', 'Bold', 'Calm', 'Wise'];
+            const nouns = ['Soul', 'Shadow', 'Spirit', 'Traveler', 'Listener', 'Voice', 'Cloud', 'Star'];
+            const randomName = adjectives[Math.floor(Math.random() * adjectives.length)] + 
+                               nouns[Math.floor(Math.random() * nouns.length)] +
+                               Math.floor(Math.random() * 100);
+            
+            // Save to localStorage (pretend cookie)
+            localStorage.setItem('levelchat_username', randomName);
+            localStorage.setItem('levelchat_level', selectedLevel);
+            
+            // Redirect to chat page
+            window.location.href = '/chat.html';
+        });
+    </script>
+</body>
+</html>

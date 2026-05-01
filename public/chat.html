@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LevelChat – World Chat</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>🌍 World Chat</h2>
+            <div class="user-badge" id="userBadge">
+                <!-- filled by JS -->
+            </div>
+            <button id="logoutBtn" class="logout-btn">↺ New identity</button>
+        </div>
+        <div class="chat-messages" id="messages">
+            <div class="info-message">✨ Connecting to anonymous world...</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="messageInput" placeholder="Type your message... (anonymous)" maxlength="500">
+            <button id="sendBtn">Send</button>
+        </div>
+        <p class="privacy-note">🔒 No faces, no real names. Be kind.</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+</body>
+</html>
